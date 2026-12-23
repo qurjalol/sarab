@@ -25,7 +25,7 @@ export class Interface {
     this.enter = $('#enter'); this.enter.addEventListener('click', () => { document.body.classList.add('walking'); hooks.enter(); });
     this.#buildStrata();
   }
-  ready() { const chip = this.hooks.chip(); if (/intel|uhd|iris/i.test(chip) && !/arc/i.test(chip)) $('#chip').textContent = `Your browser is drawing with ${chip}, a low-power chip. If this computer has a second graphics card, close this and open Play Sarab instead: it runs far smoother.`; this.enter.disabled = false; this.enter.firstElementChild.textContent = 'Step onto the sand'; this.enter.focus({ preventScroll: true }); }
+  ready() { const chip = this.hooks.chip(); if (/intel|uhd|iris/i.test(chip) && !/arc/i.test(chip)) $('#chip').textContent = `Your browser is drawing with ${chip}, a low-power chip. ${/^(localhost|127\.)/.test(location.hostname) ? 'If this computer has a second graphics card, close this and open Play Sarab instead: it runs far smoother.' : 'If this computer has a second graphics card, it will run far smoother there. In Windows: Settings, System, Display, Graphics, add your browser and choose High performance, then restart it.'}`; this.enter.disabled = false; this.enter.firstElementChild.textContent = 'Step onto the sand'; this.enter.focus({ preventScroll: true }); }
   fault(message) { const w = $('#whisper'); w.textContent = message; w.classList.add('on', 'fault'); }
   whisper(text, seconds = 1.8) { const w = $('#whisper'); w.textContent = text; w.classList.add('on'); clearTimeout(this.wt); this.wt = setTimeout(() => w.classList.remove('on'), seconds * 1000); }
   /** A line of text that comes and goes by itself, low on the screen. */

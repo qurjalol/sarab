@@ -1,10 +1,54 @@
 # Sarab
 
-A desert planet to walk around on, in the browser. *Sarab* is Arabic for mirage. There are no goals. It has dunes, storms, two moons (Ivo and Sarn), a lot of quiet, and the Tinnin: something very large under the sand that listens.
+![A traveller watches the Tinnin rise out of the dunes](docs/images/tinnin.jpg)
 
-Every walk begins somewhere else. The folder is still called `ondesh`, the first name.
+**A desert planet to walk across, in the browser.** Dunes to every horizon, sandstorms, two moons, music composed as you walk, and something very large under the sand that listens.
 
-The world, its names, places and look are original.
+*Sarab* is Arabic for mirage. There are no goals, no score and nothing to win. Every walk begins somewhere else. The world, its names, places and look are original, and everything you see and hear is made by the code in this repository: there are no image, model or sound files in the game.
+
+**Contents:** [The world](#the-world) · [Run it](#run-it) · [Controls](#controls) · [Detail and speed](#detail) · [How it works](#how-it-works) · [Code map](#how-it-is-put-together) · [Changing things](#changing-things) · [Licences](#licences)
+
+## The world
+
+### Dunes and light
+
+| Dawn | Afternoon |
+| --- | --- |
+| ![Low sun over rippled sand](docs/images/dawn.jpg) | ![Banded cliffs beyond a dune field](docs/images/afternoon.jpg) |
+
+A full day takes 30 minutes. The sun moves, long shadows cross the sand, and the ripples creep with the wind.
+
+### Night
+
+![Two moons and the galaxy over the dunes](docs/images/moons.jpg)
+
+Two moons, Ivo and Sarn, keep their own orbits. Hold **Q** to read the sky: bearings, wind, sun and moons.
+
+### Sandstorms
+
+| The wind rises | At its height |
+| --- | --- |
+| ![Dust thickens around the traveller](docs/images/storm-rising.jpg) | ![The traveller shields their face in blowing sand](docs/images/storm-peak.jpg) |
+
+A storm is made of tens of thousands of grains and drifting banks of dust, all carried by the same wind that moves the traveller's clothes. The first comes 4 to 9 minutes into a walk, or when you call one in the settings. Visibility drops to a few dozen metres, then the storm blows out and the air clears. It always ends: after about 3 minutes by default, 1 to 10 in the settings.
+
+### Footprints
+
+![The same tracks when fresh, after 45 seconds, after two minutes, and after a storm](docs/images/footprints.jpg)
+
+Every step presses into the sand, and the wind takes it back. Above, left to right and top to bottom: fresh, after 45 seconds, after two minutes, and after a storm. Prints last about four minutes in still air, one in a stiff wind and seconds in a storm.
+
+### The Tinnin
+
+| Drumming | What answers |
+| --- | --- |
+| ![The traveller kneels and strikes the sand](docs/images/drumming.jpg) | ![The Tinnin dives back into the sand](docs/images/tinnin-dive.jpg) |
+
+Kneel and drum on the ground. Deep sand answers low and soft, stone rings. About 30 soft blows on deep, open sand bring the Tinnin; harder blows need fewer, and stone carries nothing. It circles, then leaves. It never harms you, and will not come again for 75 seconds.
+
+### Sound and words
+
+The music starts with the first step and never stops or loops. Wind, footsteps, sand and the Tinnin are placed around you, so headphones help. Now and then a short line of text appears while you walk; turn it off under **Words**.
 
 ## Run it
 
@@ -48,17 +92,11 @@ It needs a desktop browser with WebGL 2, a keyboard and a mouse.
 | M | mute |
 | Tab | settings: sound, music, hour, length of day, length of storms, look speed, view, weather, words, detail, begin somewhere else |
 
-Drumming only works kneeling on the ground, where the hands touch. About 30 soft blows on deep, open sand bring the Tinnin; harder blows need fewer, stone carries nothing. It circles once or so and leaves. It never harms you. After a visit it will not come again for 75 seconds.
+### Settings
 
-The first storm comes 4 to 9 minutes into a walk. You can also call one in the settings. The wind rises, dust thickens until you see a few dozen metres, then it blows out and the air clears. It always ends: 3 minutes by default, 1 to 10 in the settings. Finer controls are in `STORM` at the top of `src/weather/wind.js`.
+![The settings sheet over the desert](docs/images/settings.jpg)
 
-Footprints wear away with the wind: about four minutes in still air, one in a stiff wind, seconds in a storm.
-
-The music starts with the first step and never stops or loops; it is composed as you go.
-
-Now and then a line of text appears while you walk. The lines are in `src/ui/lines.js`: add or change them there, or turn them off under **Words**.
-
-A full day takes 30 minutes unless you change it. Settings are remembered in the browser.
+Press **Tab**. Settings are remembered in the browser.
 
 ## Detail
 
@@ -78,6 +116,15 @@ Measured on one laptop with a 165 Hz screen, walking, in a full storm and with t
 | --- | --- | --- |
 | RTX 3070 Ti Laptop, high | 2560 x 1494 | 165, the screen's limit |
 | Intel UHD, light | 1536 x 896 | 57 to 65 (storm, no Tinnin) |
+
+## How it works
+
+- **Ground.** One height function describes the whole planet's surface. It exists twice: in JavaScript for walking, and on the graphics card for drawing. The card computes heights, normals and long shadows in nested squares around the camera, so there is no edge to reach.
+- **Footprints** are pressed into a second height map near the walker, and worn down by the wind each frame. Worn-out prints are forgotten, so they never pile up in memory.
+- **Storms** are stateless: each grain's place is computed on the graphics card from the distance the air has travelled. A change of wind bends every path at once, and in calm weather none of it is drawn.
+- **Walking** plants each foot where it lands and keeps it there until it lifts. Prints, sound and the visible leg share that one point. Legs are solved from the feet up; coat, cape and head cloth follow with their own weight.
+- **Music** is composed live: a ney, a duduk, voices and a frame drum over long overlapping chords, built from oscillators and noise. It follows the hour, the weather and the Tinnin.
+- **Speed.** The game times the graphics card itself and lowers the drawing resolution only when a frame takes too long.
 
 ## How it is put together
 
@@ -102,6 +149,16 @@ scripts/play.mjs     opens the game on the fast graphics card
 `field.js` and `field.glsl.js` describe the same ground twice. **Change both together**, then open `/?selftest`: it prints the difference between them. Levels 0 to 4 should agree within a few millimetres. Coarser levels differ by up to a few metres because they leave out small dunes on purpose.
 
 `/?debug` adds console helpers: `sim(seconds, ['KeyW'])`, `at(day)`, `tier('low')`, and `window.sarab`. `/?at=-4327,-2187` begins at a fixed place.
+
+## Changing things
+
+| To change | Look in |
+| --- | --- |
+| the lines of text | `src/ui/lines.js` |
+| how storms build, rage and end | `STORM` in `src/weather/wind.js` |
+| how many grains a storm has | `STORM_PARTS` in `src/sand/storm.js` |
+| walking and running pace | `WALK` and `RUN` in `src/player/player.js` |
+| the detail tiers | `TIERS` in `src/core/quality.js` |
 
 ## Licences
 
