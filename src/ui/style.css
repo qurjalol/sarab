@@ -1,0 +1,50 @@
+:root { --bone: #f0e4d1; --bone-dim: rgb(240 228 209 / .62); --copper: #e8986a; --ink: 15 19 22; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #0f1316; color: var(--bone); font: 400 15px/1.5 'Anybody Variable', system-ui, sans-serif; font-stretch: 100%; }
+[hidden] { display: none !important; }
+canvas#world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+body.walking.locked { cursor: none; }
+
+/* Arrival: the name is stretched along the horizon. */
+#arrival { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 5vw, 76px); gap: 18px; background: linear-gradient(to top, rgb(var(--ink) / .78), rgb(var(--ink) / .30) 46%, transparent 72%); transition: opacity 1.8s ease, visibility 0s 1.8s; }
+#arrival h1 { font-weight: 250; font-stretch: 150%; font-size: clamp(56px, 13.2vw, 232px); line-height: .8; letter-spacing: -.035em; margin-left: -.05em; }
+#arrival .lede { font-size: clamp(16px, 1.5vw, 21px); max-width: 34em; }
+#enter { align-self: flex-start; margin-top: 6px; font: inherit; font-size: 17px; font-stretch: 122%; color: #17130f; background: var(--bone); border: 0; padding: 15px 30px 15px 28px; cursor: pointer; clip-path: polygon(0 34%, 9% 12%, 27% 3%, 58% 0, 100% 16%, 100% 100%, 0 100%); transition: background .3s, padding .4s; }
+#enter:hover:enabled { background: var(--copper); padding-right: 46px; }
+#enter:disabled { color: var(--bone-dim); background: rgb(240 228 209 / .12); cursor: progress; }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+canvas#world:focus-visible { outline: none; }
+.ways { display: flex; flex-wrap: wrap; gap: 8px 30px; padding-top: 16px; font-size: 14px; }
+.ways div { display: flex; gap: 9px; } .ways dt { font-weight: 640; font-stretch: 86%; } .ways dd { color: var(--bone-dim); }
+.note { font-size: 14px; color: var(--bone-dim); }
+body.walking #arrival { opacity: 0; visibility: hidden; pointer-events: none; }
+
+#filament { position: fixed; left: 50%; bottom: 3.5vh; width: min(720px, 86vw); height: 120px; transform: translateX(-50%); opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+#filament.on { opacity: 1; transition-duration: .5s; }
+
+/* Settings: strata in a cut bank. Each control is a layer of sand. */
+#strata { position: fixed; inset: auto 0 0 0; max-height: 100%; overflow: auto; padding: 60px clamp(20px, 6vw, 96px) 30px; background: linear-gradient(to top, rgb(var(--ink) / .92) 62%, rgb(var(--ink) / .62) 86%, transparent); animation: rise .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+#strata .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 clamp(28px, 5vw, 80px); }
+.layer { position: relative; display: grid; grid-template-columns: 8.4em 1fr 7.4em; align-items: center; gap: 14px; height: 54px; }
+.layer label, .layer .name { font-stretch: 112%; } .layer output { text-align: right; color: var(--bone-dim); font-size: 14px; font-variant-numeric: tabular-nums; }
+.layer .seam { position: relative; height: 44px; } .layer .seam canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.layer input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.layer .seam:focus-within { outline: 2px solid var(--copper); outline-offset: 2px; }
+.layer.pick { grid-template-columns: 8.4em 1fr; } .choices { display: flex; flex-wrap: wrap; gap: 2px; }
+.choices button { font: inherit; color: var(--bone-dim); background: none; border: 0; padding: 9px 12px; cursor: pointer; border-bottom: 1px solid rgb(240 228 209 / .2); }
+.choices button:hover { color: var(--bone); } .choices button[aria-pressed=true] { color: var(--bone); border-bottom: 2px solid var(--copper); font-weight: 620; }
+#strata .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 18px; color: var(--bone-dim); font-size: 14px; }
+#strata .again { margin-left: auto; font: inherit; font-stretch: 116%; color: var(--bone); background: none; border: 1px solid rgb(240 228 209 / .35); padding: 9px 20px; cursor: pointer; } #strata .again:hover { border-color: var(--copper); color: var(--copper); }
+#strata .back { font: inherit; font-stretch: 116%; color: #17130f; background: var(--bone); border: 0; padding: 10px 22px; cursor: pointer; } #strata .back:hover { background: var(--copper); }
+#whisper { position: fixed; left: 50%; bottom: 17vh; transform: translateX(-50%); font-stretch: 118%; opacity: 0; transition: opacity .8s; pointer-events: none; text-shadow: 0 0 14px rgb(0 0 0 / .65); text-align: center; }
+#whisper.on { opacity: 1; transition-duration: .25s; }
+#whisper.fault { bottom: 40vh; pointer-events: auto; max-width: 32em; background: rgb(var(--ink) / .9); padding: 24px; }
+@media (prefers-reduced-motion: reduce) { #strata { animation: none; } #arrival, #filament, #whisper { transition-duration: .01s; } }
+@media (max-height: 560px) { .ways { display: none; } #arrival h1 { font-size: 17vh; } }
+
+#strata .foot p { flex: 1 1 100%; margin: 0; } #strata .foot .again { margin-left: 0; order: 2; }
+
+#verse { position: fixed; left: 50%; bottom: 4.6vh; transform: translateX(-50%); width: min(90vw, 46em); text-align: center; font-weight: 300; font-stretch: 124%; font-size: clamp(15px, 1.25vw, 21px); letter-spacing: .045em; line-height: 1.5; opacity: 0; transition: opacity 2.6s ease-in-out; pointer-events: none; text-shadow: 0 0 18px rgb(0 0 0 / .55), 0 1px 3px rgb(0 0 0 / .45); }
+#verse.on { opacity: .86; transition-duration: 2s; }
+#chip:empty { display: none; } #chip { max-width: 44em; }

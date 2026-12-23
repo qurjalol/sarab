@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarab</title>
+<meta name="description" content="A quiet desert planet to walk across.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131a1d'/%3E%3Cpath d='M0 24q9-10 17-9 4 6 15 7v10H0z' fill='%23d9a878'/%3E%3Ccircle cx='23' cy='9' r='3.5' fill='%23e9e4d8'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="world" tabindex="0" aria-label="The surface of Sarab. Walk with W A S D, look with the mouse."></canvas>
+<main id="arrival">
+  <h1>sarab</h1>
+  <p class="lede">Sand to every horizon, two moons, and something under it that listens.</p>
+  <button id="enter" disabled><span>Raising the dunes</span></button>
+  <dl class="ways">
+    <div><dt>W A S D</dt><dd>walk</dd></div><div><dt>Shift</dt><dd>run</dd></div><div><dt>Space</dt><dd>hop</dd></div>
+    <div><dt>V</dt><dd>change view</dd></div><div><dt>Hold click or E</dt><dd>kneel and drum</dd></div><div><dt>Right click</dt><dd>drum harder</dd></div>
+    <div><dt>Q</dt><dd>read the sky</dd></div><div><dt>Tab</dt><dd>settings</dd></div>
+  </dl>
+  <p class="note">Best with headphones.</p>
+  <p class="note" id="chip"></p>
+</main>
+<canvas id="filament" aria-hidden="true"></canvas>
+<section id="strata" aria-label="Settings" hidden></section>
+<p id="verse"></p>
+<div id="whisper" role="status"></div>
+<noscript>Sarab needs JavaScript and WebGL 2.</noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
