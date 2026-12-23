@@ -4,6 +4,10 @@
 
 **A desert planet to walk across, in the browser.** Dunes to every horizon, sandstorms, two moons, music composed as you walk, and something very large under the sand that listens.
 
+### [Enter the desert: qurjalol.github.io/sarab](https://qurjalol.github.io/sarab/)
+
+Nothing to install. It needs a computer with a keyboard and a mouse.
+
 *Sarab* is Arabic for mirage. There are no goals, no score and nothing to win. Every walk begins somewhere else. The world, its names, places and look are original, and everything you see and hear is made by the code in this repository: there are no image, model or sound files in the game.
 
 **Contents:** [The world](#the-world) · [Run it](#run-it) · [Controls](#controls) · [Detail and speed](#detail) · [How it works](#how-it-works) · [Code map](#how-it-is-put-together) · [Changing things](#changing-things) · [Licences](#licences)
@@ -127,6 +131,10 @@ Measured on one laptop with a 165 Hz screen, walking, in a full storm and with t
 - **Walking** plants each foot where it lands and keeps it there until it lifts. Prints, sound and the visible leg share that one point. Legs are solved from the feet up; coat, cape and head cloth follow with their own weight.
 - **Music** is composed live: a ney, a duduk, voices and a frame drum over long overlapping chords, built from oscillators and noise. It follows the hour, the weather and the Tinnin.
 - **Speed.** The game times the graphics card itself and lowers the drawing resolution only when a frame takes too long.
+
+## The website
+
+Every push to `main` runs the tests, builds the game and publishes it to https://qurjalol.github.io/sarab/ (see `.github/workflows/pages.yml`). If a test fails, the site stays as it was.
 
 ## How it is put together
 
