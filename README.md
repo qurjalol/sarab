@@ -52,6 +52,8 @@ The music starts with the first step and never stops or loops. Wind, footsteps, 
 
 ## Run it
 
+![The title page](docs/images/title.jpg)
+
 Double-click **Play Sarab.cmd**. It opens the game in its own Chrome or Edge window on the fast graphics card. It uses a separate browser profile in `.browser/`, so your own browser is not touched. Close the window to stop. It needs [Node.js](https://nodejs.org).
 
 For development:

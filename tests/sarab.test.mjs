@@ -80,5 +80,5 @@ test('lines are seldom, varied, only while walking, and never over anything else
 
 test('no font-stretch percentage beside a font shorthand: the build would merge them into a rule browsers reject', async () => {
   const { readFile } = await import('node:fs/promises'), css = await readFile(new URL('../src/ui/style.css', import.meta.url), 'utf8');
-  for (const [, body] of css.matchAll(/\{([^{}]*)\}/g)) assert.ok(!(/(^|;)\s*font:\s*(?!inherit)/.test(body) && /font-stretch:/.test(body)), body.slice(0, 80));
+  for (const [, body] of css.matchAll(/\{([^{}]*)\}/g)) assert.ok(!(/(^|;)\s*font:(?!\s*inherit)/.test(body) && /font-stretch:/.test(body)), body.slice(0, 80));
 });
